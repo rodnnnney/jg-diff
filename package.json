@@ -1,0 +1,105 @@
+{
+  "name": "jg-diff",
+  "displayName": "JG Diff - PR Review in VS Code",
+  "description": "Review GitHub pull requests with native VS Code diffs",
+  "version": "0.0.1",
+  "publisher": "jg-diff",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jgDiff.selectPR",
+        "title": "JG Diff: Select Pull Request to Review",
+        "icon": "$(git-pull-request)"
+      },
+      {
+        "command": "jgDiff.refreshPR",
+        "title": "JG Diff: Refresh Changed Files",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "jgDiff.closePR",
+        "title": "JG Diff: Close Current PR Review",
+        "icon": "$(close)"
+      },
+      {
+        "command": "jgDiff.openFile",
+        "title": "JG Diff: Open File",
+        "icon": "$(go-to-file)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "jgDiffSidebar",
+          "title": "PR Review",
+          "icon": "$(git-pull-request)"
+        }
+      ]
+    },
+    "views": {
+      "jgDiffSidebar": [
+        {
+          "id": "jgDiffChangedFiles",
+          "name": "Changed Files",
+          "when": "jgDiff.prActive"
+        },
+        {
+          "id": "jgDiffWelcome",
+          "name": "PR Review",
+          "when": "!jgDiff.prActive"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "jgDiffWelcome",
+        "contents": "No pull request selected.\n[Select a PR to Review](command:jgDiff.selectPR)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "jgDiff.selectPR",
+          "when": "view == jgDiffChangedFiles",
+          "group": "navigation@1"
+        },
+        {
+          "command": "jgDiff.refreshPR",
+          "when": "view == jgDiffChangedFiles",
+          "group": "navigation@2"
+        },
+        {
+          "command": "jgDiff.closePR",
+          "when": "view == jgDiffChangedFiles",
+          "group": "navigation@3"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "jgDiff.openFile",
+          "when": "view == jgDiffChangedFiles && viewItem == changedFile",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
